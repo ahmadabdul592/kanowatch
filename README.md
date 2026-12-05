@@ -325,8 +325,3 @@ uploads/              Private evidence files (git-ignored)
 data/                 Embedded database files (git-ignored)
 ```
 
-## Scope
-
-This is an academic prototype for the Kano Metropolitan pilot. It uses synthetic data, does not
-integrate with any security agency's records, does not dispatch emergency responders, and does not
-perform crime prediction. For emergencies, call 112.
