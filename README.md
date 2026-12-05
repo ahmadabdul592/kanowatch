@@ -223,6 +223,8 @@ For development with hot reload:
 npm run dev                # API on :4000, Vite on :5173
 ```
 
+The development API startup is cross-platform and works on Windows, macOS and Linux.
+
 The database schema is created automatically and seeded with 34 synthetic Kano incidents on first
 start. To seed manually: `npm run seed`.
 

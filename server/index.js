@@ -31,6 +31,7 @@ app.use(
         imgSrc: [
           "'self'",
           'data:',
+          'https://tile.openstreetmap.de',
           'https://tile.openstreetmap.org',
           'https://*.tile.openstreetmap.org',
         ],
