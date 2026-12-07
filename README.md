@@ -212,7 +212,7 @@ Requirements: Node.js 20 or newer.
 
 ```bash
 npm install
-cp .env.example .env       # change JWT_SECRET before deploying
+cp .env.example .env       
 npm run build              # build the React client
 npm start                  # serve app + API on http://localhost:3000
 ```
