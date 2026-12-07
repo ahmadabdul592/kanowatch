@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { MAP_MAX_ZOOM, MAP_TILE_ATTRIBUTION, MAP_TILE_URL } from '../lib/mapTiles.js';
 
 export const KANO_CENTER = [12.0022, 8.5167];
 
@@ -45,20 +46,14 @@ export default function MapView({
     const map = L.map(holder.current, {
       center,
       zoom,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
       zoomControl: true,
+      maxZoom: MAP_MAX_ZOOM,
     });
 
-    // OpenStreetMap standard tiles from the FOSSGIS-run tile server. The main
-    // tile.openstreetmap.org service blocks requests referred by shared hosting
-    // and preview domains, so this app uses the equivalent openstreetmap.de
-    // service. Set VITE_TILE_URL (and VITE_TILE_ATTRIBUTION) to point at
-    // another OpenStreetMap tile server, including your own.
-    L.tileLayer(import.meta.env.VITE_TILE_URL || 'https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        import.meta.env.VITE_TILE_ATTRIBUTION ||
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    L.tileLayer(MAP_TILE_URL, {
+      maxZoom: MAP_MAX_ZOOM,
+      attribution: MAP_TILE_ATTRIBUTION,
     }).addTo(map);
 
     incidentLayer.current = L.layerGroup().addTo(map);

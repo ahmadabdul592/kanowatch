@@ -42,9 +42,9 @@ Express application tier ── Socket.IO gateway
 PostgreSQL data tier (PGlite embedded build) + private evidence file store
 ```
 
-Basemap tiles are OpenStreetMap data served by `tile.openstreetmap.de` (the main
-`tile.openstreetmap.org` host blocks requests from shared hosting and preview domains). Set
-`VITE_TILE_URL` at build time to use a different OpenStreetMap-compatible tile server.
+Basemap tiles for both the live map and report location picker use OpenStreetMap data served by
+`tile.openstreetmap.de` (up to zoom 18). The report picker supports street-level zoom and a draggable
+location pin. Set `VITE_TILE_URL` at build time to use a different OpenStreetMap-compatible tile server.
 
 The backend is split into authentication, incidents, moderation, notifications and public modules, each
 with its own router and tests. The public map uses coordinates rounded to three decimal places (~100 m)

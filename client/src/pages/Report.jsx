@@ -372,7 +372,7 @@ export default function Report() {
               <h2>
                 <span className="step-badge">2</span> Location
               </h2>
-              <span className="muted small">Tap the map to place the pin</span>
+              <span className="muted small">Zoom in, tap the location, then drag the pin to refine it</span>
             </div>
 
             <LocationPicker value={location} onChange={setLocation} height={320} />

@@ -1104,6 +1104,21 @@ code,
   font-size: 0.82rem;
 }
 
+.incident-location-pin {
+  border: 0;
+  background: transparent;
+}
+
+.incident-location-pin span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #0b1220;
+  border-radius: 50%;
+  background: #f5a524;
+  box-shadow: 0 1px 5px rgb(11 18 32 / 55%);
+}
+
 .map-legend {
   display: flex;
   flex-wrap: wrap;

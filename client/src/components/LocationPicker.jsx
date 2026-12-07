@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { KANO_CENTER } from './MapView.jsx';
+import { MAP_MAX_ZOOM, MAP_TILE_ATTRIBUTION, MAP_TILE_URL } from '../lib/mapTiles.js';
 
 export default function LocationPicker({ value, onChange, height = 300 }) {
   const holder = useRef(null);
@@ -19,16 +20,18 @@ export default function LocationPicker({ value, onChange, height = 300 }) {
     const start = [lat ?? KANO_CENTER[0], lng ?? KANO_CENTER[1]];
     const map = L.map(holder.current, {
       center: start,
-      zoom: lat !== null ? 15 : 12,
-      scrollWheelZoom: false,
+      zoom: lat !== null ? 16 : 14,
+      scrollWheelZoom: true,
+      zoomControl: true,
+      maxZoom: MAP_MAX_ZOOM,
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    L.tileLayer(MAP_TILE_URL, {
+      maxZoom: MAP_MAX_ZOOM,
+      attribution: MAP_TILE_ATTRIBUTION,
     }).addTo(map);
 
+    L.control.scale({ imperial: false }).addTo(map);
     map.on('click', (event) => {
       changeRef.current({
         lat: Number(event.latlng.lat.toFixed(6)),
@@ -52,17 +55,27 @@ export default function LocationPicker({ value, onChange, height = 300 }) {
     if (!mapRef.current || lat === null || lng === null) return;
     const position = [lat, lng];
     if (!markerRef.current) {
-      markerRef.current = L.circleMarker(position, {
-        radius: 11,
-        color: '#0b1220',
-        weight: 3,
-        fillColor: '#f5a524',
-        fillOpacity: 1,
+      markerRef.current = L.marker(position, {
+        draggable: true,
+        title: 'Drag to adjust the incident location',
+        icon: L.divIcon({
+          className: 'incident-location-pin',
+          html: '<span aria-hidden="true"></span>',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+        }),
       }).addTo(mapRef.current);
+      markerRef.current.on('dragend', (event) => {
+        const { lat: markerLat, lng: markerLng } = event.target.getLatLng();
+        changeRef.current({
+          lat: Number(markerLat.toFixed(6)),
+          lng: Number(markerLng.toFixed(6)),
+        });
+      });
     } else {
       markerRef.current.setLatLng(position);
     }
-    mapRef.current.setView(position, Math.max(mapRef.current.getZoom(), 14));
+    mapRef.current.setView(position, Math.max(mapRef.current.getZoom(), 16));
   }, [lat, lng]);
 
   return (
